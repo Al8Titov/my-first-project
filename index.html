@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Звуки Природы</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🌿 Звуки Природы</h1>
+            <p>Погрузитесь в атмосферу природы</p>
+        </header>
+
+        <div class="volume-control">
+            <label for="volume">Громкость:</label>
+            <input type="range" id="volume" min="0" max="100" value="50">
+            <span id="volume-value">50%</span>
+        </div>
+
+        <div class="sounds-grid">
+            <button class="sound-btn" data-sound="rain" data-image="rain-bg">
+                <div class="btn-image rain-img"></div>
+                <div class="btn-text">Дождь</div>
+            </button>
+
+            <button class="sound-btn" data-sound="summer" data-image="summer-bg">
+                <div class="btn-image summer-img"></div>
+                <div class="btn-text">Лето</div>
+            </button>
+
+            <button class="sound-btn" data-sound="winter" data-image="winter-bg">
+                <div class="btn-image winter-img"></div>
+                <div class="btn-text">Зима</div>
+            </button>
+        </div>
+
+        <div class="status">
+            <div id="current-sound">Выберите звук природы</div>
+        </div>
+    </div>
+
+    <script type="module" src="dist/app.js"></script>
+</body>
+
+</html>

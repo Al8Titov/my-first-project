@@ -1,0 +1,300 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    transition: background-image 0.5s ease-in-out;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    margin: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: white;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 20px;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.volume-control label {
+    color: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.volume-control input[type="range"] {
+    width: 200px;
+    height: 8px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.3);
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.volume-control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.volume-control input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+#volume-value {
+    color: white;
+    font-weight: 600;
+    min-width: 50px;
+}
+
+.sounds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    width: 100%;
+    max-width: 1000px;
+    margin-bottom: 40px;
+}
+
+.sound-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    min-height: 200px;
+    position: relative;
+}
+
+.sound-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+}
+
+.sound-btn.active {
+    background: rgba(76, 175, 80, 0.4);
+    border-color: rgba(76, 175, 80, 0.8);
+    transform: scale(1.05);
+    box-shadow: 0 20px 40px rgba(76, 175, 80, 0.4);
+}
+
+.sound-btn.paused {
+    background: rgba(255, 193, 7, 0.4);
+    border-color: rgba(255, 193, 7, 0.8);
+}
+
+.btn-image {
+    width: 100%;
+    height: 150px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 18px 18px 0 0;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Изображения для кнопок - используем реальные файлы */
+.rain-img {
+    background-image: url('./images/rain.jpg');
+    background-color: #000B1E; /* Fallback цвет */
+}
+
+.rain-img::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+    animation: rainEffect 3s infinite linear;
+}
+
+@keyframes rainEffect {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+.summer-img {
+    background-image: url('./images/summer.jpg');
+    background-color: #4CAF50; /* Fallback цвет */
+}
+
+.summer-img::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+    animation: sunEffect 4s infinite ease-in-out;
+}
+
+@keyframes sunEffect {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.winter-img {
+    background-image: url('./images/winter.jpg');
+    background-color: #E3F2FD; /* Fallback цвет */
+}
+
+.winter-img::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.8) 0%, transparent 70%),
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.6) 0%, transparent 50%);
+    animation: snowEffect 5s infinite linear;
+}
+
+@keyframes snowEffect {
+    0% { transform: translateY(-50px) rotate(0deg); }
+    100% { transform: translateY(200px) rotate(360deg); }
+}
+
+.btn-text {
+    font-size: 1.3rem;
+    font-weight: 600;
+    padding: 20px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    width: 100%;
+    backdrop-filter: blur(5px);
+}
+
+.status {
+    text-align: center;
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px 30px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+/* Фоновые изображения */
+body.rain-bg {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                      url('./images/rain.jpg');
+    background-color: #000B1E; /* Fallback цвет */
+}
+
+body.summer-bg {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
+                      url('./images/summer.jpg');
+    background-color: #4CAF50; /* Fallback цвет */
+}
+
+body.winter-bg {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), 
+                      url('./images/winter.jpg');
+    background-color: #E3F2FD; /* Fallback цвет */
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .sounds-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .sound-btn {
+        min-height: 180px;
+    }
+    
+    .btn-image {
+        height: 120px;
+    }
+    
+    .volume-control {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .volume-control input[type="range"] {
+        width: 150px;
+    }
+} 
